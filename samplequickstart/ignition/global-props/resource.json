@@ -1,0 +1,16 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Steven",
+      "timestamp": "2025-12-04T00:49:26Z"
+    },
+    "lastModificationSignature": "bea294fd5316c48d29e6158058a8bdd8cfce1aa84498ffe6f11a7c0ef7ec8efc"
+  }
+}

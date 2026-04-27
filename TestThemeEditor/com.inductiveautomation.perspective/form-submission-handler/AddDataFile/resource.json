@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "handleSubmission.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Steven",
+      "timestamp": "2025-09-23T14:37:23Z"
+    },
+    "lastModificationSignature": "09a301a70322583c82c5d1d6b1f618b89b87c052a89d3817095caba9bd8ec583",
+    "enabled": true
+  }
+}

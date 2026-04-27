@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onNdefDataReceived.py"
+  ],
+  "attributes": {
+    "lastModificationSignature": "dd0f9ad39266405824852c373060e20b220e026f816be430c380f46485cdc9da",
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-11T19:14:32Z"
+    },
+    "enabled": true
+  }
+}

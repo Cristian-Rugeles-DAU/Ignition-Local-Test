@@ -1,0 +1,189 @@
+{
+  "custom": {},
+  "params": {
+    "filename": "index.css",
+    "popupId": "popupId",
+    "signature": "",
+    "themeName": "custom"
+  },
+  "propConfig": {
+    "params.filename": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.popupId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.signature": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.themeName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "props": {
+              "text": "File name : "
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField"
+            },
+            "position": {
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.placeholder": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.filename"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "spellcheck": false
+            },
+            "type": "ia.input.text-field"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "gap": "5px",
+            "padding": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "TextArea"
+        },
+        "position": {
+          "basis": "160px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "null"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn API.Themes.GetThemesDataFile(name \u003d self.view.params.themeName, filename \u003d self.view.params.filename).getText()",
+                  "type": "script"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.input.text-area"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "draggable": true,
+                    "id": "{view.params.popupId}",
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "Cancel"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "primary": false,
+              "text": "Cancel"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tresponse \u003d API.Themes.updateThemeDataFile(\n\t\tname \u003d self.view.params.themeName, \n\t\tfilename \u003d self.view.params.filename, \n\t\tsignature \u003d self.view.params.signature, \n\t\tcontent \u003d self.parent.parent.getChild(\"TextArea\").props.text,\n\t\trename \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"TextField\").props.text if self.parent.parent.getChild(\"FlexContainer\").getChild(\"TextField\").props.text !\u003d \"\" else None\n\t)\n\n\tif response.isGood():\n\t\tsystem.perspective.closePopup(id \u003d self.view.params.popupId)\n\t\n\tsystem.perspective.sendMessage(messageType \u003d \"RefreshThemeList\", payload \u003d {}, scope \u003d \"session\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Upload"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "text": "Save"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Buttons"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "gap": "5px",
+            "padding": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

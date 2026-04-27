@@ -1,0 +1,732 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "draggable": true,
+                    "id": "AddThemePopup",
+                    "modal": true,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "title": "Add new theme",
+                    "type": "open",
+                    "viewParams": {
+                      "popupId": "AddThemePopup"
+                    },
+                    "viewPath": "Popups/AddThemePopup",
+                    "viewportBound": true
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "AddTheme"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/add"
+                }
+              },
+              "text": "New theme"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "draggable": true,
+                    "id": "EditTheme",
+                    "modal": true,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "title": "Edit Theme",
+                    "type": "open",
+                    "viewParams": {
+                      "description": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.description}",
+                      "enable": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.enabled}",
+                      "entrypoint": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.entrypoint}",
+                      "popupId": "EditTheme",
+                      "signature": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.signature}",
+                      "themeName": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.theme}"
+                    },
+                    "viewPath": "Popups/EditThemePopup",
+                    "viewportBound": true
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "EditTheme"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "len({.../FlexContainer/FlexContainer/Tree.props.selectionData}) \u003e 0"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/edit"
+                }
+              },
+              "primary": false,
+              "text": "Edit theme"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "draggable": true,
+                    "id": "ThemeDeleteConfirmationPopup",
+                    "modal": true,
+                    "overlayDismiss": true,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "title": "Delete confirmation",
+                    "type": "open",
+                    "viewParams": {
+                      "messageType": "ThemeDeleteConfirmation",
+                      "popupId": "ThemeDeleteConfirmationPopup",
+                      "text": "Are you sure to delete the theme ?"
+                    },
+                    "viewPath": "Popups/DeleteConfirmationPopup",
+                    "viewportBound": true
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "RemoveTheme"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "len({.../FlexContainer/FlexContainer/Tree.props.selectionData}) \u003e 0"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/delete"
+                }
+              },
+              "primary": false,
+              "text": "Delete theme"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tAPI.Config.ScanFilesystem()"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "ScanFilesystem"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/refresh"
+                }
+              },
+              "primary": false,
+              "text": "Scan filesystem"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "TopMenu"
+        },
+        "position": {
+          "basis": "40px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "background-color": "var(--neutral-30)",
+            "border-bottom": "1px solid var(--border)",
+            "gap": "5px",
+            "padding": "5px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "draggable": true,
+                        "id": "AddDataFilePopup",
+                        "modal": true,
+                        "overlayDismiss": false,
+                        "resizable": true,
+                        "showCloseIcon": true,
+                        "type": "open",
+                        "viewParams": {
+                          "popupId": "AddDataFilePopup",
+                          "signature": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.signature}",
+                          "themeName": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.theme}"
+                        },
+                        "viewPath": "Popups/AddDataFilePopup",
+                        "viewportBound": true
+                      },
+                      "scope": "C",
+                      "type": "popup"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "AddFile",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Add new data file"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "len({.../FlexContainer/Tree.props.selectionData}) \u003e 0"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/add"
+                    }
+                  },
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "draggable": true,
+                        "id": "UploadFile",
+                        "modal": true,
+                        "overlayDismiss": false,
+                        "resizable": true,
+                        "showCloseIcon": true,
+                        "type": "open",
+                        "viewParams": {
+                          "filename": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.filename}",
+                          "popupId": "UploadFile",
+                          "signature": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.signature}",
+                          "themeName": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.theme}"
+                        },
+                        "viewPath": "Popups/Uploadfile",
+                        "viewportBound": true
+                      },
+                      "scope": "C",
+                      "type": "popup"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Uploadfile",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Upload data file"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!isNull({.../FlexContainer/Tree.props.selectionData[0].value}[\"filename\"])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/cloud_upload"
+                    }
+                  },
+                  "primary": false,
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tresponse \u003d API.Themes.GetThemesDataFile(\n\t\tname \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.theme, \n\t\tfilename \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.filename\n\t)\n\t\n\tif response.isGood():\n\t\tsystem.perspective.download(\n\t\t\tfilename \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.filename, \n\t\t\tdata \u003d response.getText(), \n\t\t\tcontentType \u003d \"text/plain\"\n\t\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "DownloadFile",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Download data file"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!isNull({.../FlexContainer/Tree.props.selectionData[0].value}[\"filename\"])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/cloud_download"
+                    }
+                  },
+                  "primary": false,
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "draggable": true,
+                        "id": "EditFilePopup",
+                        "modal": true,
+                        "overlayDismiss": false,
+                        "resizable": true,
+                        "showCloseIcon": true,
+                        "title": "Edit file",
+                        "type": "open",
+                        "viewParams": {
+                          "filename": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.filename}",
+                          "popupId": "EditFilePopup",
+                          "signature": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.signature}",
+                          "themeName": "{/root/FlexContainer/FlexContainer/Tree.props.selectionData[0].value.theme}"
+                        },
+                        "viewPath": "Popups/EditFile",
+                        "viewportBound": true
+                      },
+                      "scope": "C",
+                      "type": "popup"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "EditFile",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Edit data file"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!isNull({.../FlexContainer/Tree.props.selectionData[0].value}[\"filename\"])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/edit"
+                    }
+                  },
+                  "primary": false,
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "draggable": true,
+                        "id": "DataFileDeleteConfirmationPopup",
+                        "modal": true,
+                        "overlayDismiss": true,
+                        "resizable": true,
+                        "showCloseIcon": true,
+                        "title": "Delete confirmation",
+                        "type": "open",
+                        "viewParams": {
+                          "messageType": "DataFileDeleteConfirmation",
+                          "popupId": "DataFileDeleteConfirmationPopup",
+                          "text": "Are you sure to delete the data file ?"
+                        },
+                        "viewPath": "Popups/DeleteConfirmationPopup",
+                        "viewportBound": true
+                      },
+                      "scope": "C",
+                      "type": "popup"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "RemoveFile",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Delete data file"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "!isNull({.../FlexContainer/Tree.props.selectionData[0].value}[\"filename\"])"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/delete"
+                    }
+                  },
+                  "primary": false,
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tsystem.perspective.sendMessage(messageType \u003d \"RefreshThemeList\", payload \u003d {}, scope \u003d \"page\")"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "RefreshThemeList",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "Refresh list"
+                  }
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "props": {
+                  "image": {
+                    "icon": {
+                      "path": "material/refresh"
+                    }
+                  },
+                  "primary": false,
+                  "text": ""
+                },
+                "type": "ia.input.button"
+              }
+            ],
+            "meta": {
+              "name": "SideMenu"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "background-color": "var(--neutral-20)",
+                "border-right": "1px solid var(--border)",
+                "gap": "5px",
+                "height": "100%",
+                "padding": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "contextMenu": {
+                    "items": [
+                      {
+                        "children": [],
+                        "icon": {
+                          "color": "",
+                          "path": "",
+                          "style": {}
+                        },
+                        "link": {
+                          "target": "self",
+                          "url": ""
+                        },
+                        "message": {
+                          "payload": {},
+                          "scope": "page",
+                          "type": ""
+                        },
+                        "method": {
+                          "name": "",
+                          "params": {}
+                        },
+                        "style": {
+                          "classes": ""
+                        },
+                        "text": "menu-item",
+                        "type": "message"
+                      }
+                    ]
+                  },
+                  "name": "Tree"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.items": {
+                    "binding": {
+                      "config": {
+                        "expression": "{/root.custom.themes.items}"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tresult \u003d []\n\t\n\tfor theme in value:\n\t\tdata \u003d theme[\"data\"]\n\t\t\n\t\tresult.append({\n\t\t\t\"label\": theme[\"name\"],\n\t\t\t\"items\": [{\"label\": dataFile, \"items\": [], \"expanded\": False, \"data\": {\"theme\": theme[\"name\"], \"filename\": dataFile, \"signature\": theme[\"signature\"], \"description\": theme[\"description\"], \"entrypoint\": theme[\"config\"][\"entrypoint\"], \"enabled\": theme[\"enabled\"]}} for dataFile in data if dataFile not in [\"config.json\", \"backupConfig.json\"]],\n\t\t\t\"expanded\": False,\n\t\t\t\"data\": {\"theme\": theme[\"name\"], \"signature\": theme[\"signature\"], \"description\": theme[\"description\"], \"entrypoint\": theme[\"config\"][\"entrypoint\"], \"enabled\": theme[\"enabled\"]}\n\t\t})\n\t\n\t\n\t\n\treturn result",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "appearance": {
+                    "defaultNodeIcons": {
+                      "collapsed": {
+                        "path": "material/folder"
+                      },
+                      "empty": {
+                        "path": "material/stop"
+                      },
+                      "expanded": {
+                        "path": "material/folder_open"
+                      }
+                    },
+                    "expandIcons": {
+                      "collapsed": {
+                        "path": "material/arrow_right"
+                      },
+                      "expanded": {
+                        "path": "material/arrow_drop_down"
+                      }
+                    }
+                  },
+                  "selection": [
+                    "0/1"
+                  ],
+                  "selectionData": [
+                    {
+                      "itemPath": "0/1",
+                      "value": {
+                        "description": "dfgdf",
+                        "enabled": true,
+                        "entrypoint": "index.css",
+                        "filename": "index.css",
+                        "signature": "b3ad1966ad9ce46768e08f6943e380d15f6e832e605bf92d9a870e37a7d5a8c9",
+                        "theme": "custom"
+                      }
+                    }
+                  ],
+                  "style": {
+                    "overflow": "auto"
+                  }
+                },
+                "type": "ia.display.tree"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.max-height": {
+                "binding": {
+                  "config": {
+                    "path": "page.props.dimensions.primaryView.height"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({session.props.device.type} !\u003d \"designer\",\r\n\t{value} - 40,\r\n\t\"none\")",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.themes": {
+        "binding": {
+          "config": {
+            "expression": "null"
+          },
+          "transforms": [
+            {
+              "code": "\tresponse \u003d API.Themes.listThemesResources()\n\treturn response.getJson()",
+              "type": "script"
+            }
+          ],
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "RefreshThemeList",
+          "pageScope": true,
+          "script": "\tself.refreshBinding(\"custom.themes\")",
+          "sessionScope": true,
+          "viewScope": false
+        },
+        {
+          "messageType": "ThemeDeleteConfirmation",
+          "pageScope": false,
+          "script": "\tthemeName \u003d self.getChild(\"FlexContainer\").getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.theme\n\tsignature \u003d self.getChild(\"FlexContainer\").getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.signature\n\t\n\tAPI.Themes.deleteTheme(name \u003d themeName, signature \u003d signature)\n\t\n\tself.refreshBinding(\"custom.themes\")",
+          "sessionScope": true,
+          "viewScope": false
+        },
+        {
+          "messageType": "DataFileDeleteConfirmation",
+          "pageScope": false,
+          "script": "\tthemeName \u003d self.getChild(\"FlexContainer\").getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.theme\n\tsignature \u003d self.getChild(\"FlexContainer\").getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.signature\n\tfilename \u003d self.getChild(\"FlexContainer\").getChild(\"FlexContainer\").getChild(\"Tree\").props.selectionData[0].value.filename\n\t\n\tAPI.Themes.deleteThemeDataFile(name \u003d themeName, filename \u003d filename, signature \u003d signature)\n\t\n\tself.refreshBinding(\"custom.themes\")",
+          "sessionScope": true,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}
